@@ -84,12 +84,14 @@ SERVICES = [
     },
     {
         "slug": "home-maintenance-repairs",
-        "name": "Home Maintenance & Repairs",
-        "short": "Small and medium repairs, replacements and adjustments around the house.",
-        "title": "Home Maintenance & Repairs in Littleton, CO",
-        "meta": "Handyman home maintenance and repairs in Littleton, CO. Small and medium repairs, replacements and adjustments, plus seasonal upkeep. Call 970-389-1496.",
+        "name": "Small Jobs & Home Repairs",
+        "short": "A handyman for small jobs, odd jobs, repairs and home maintenance.",
+        "title": "Handyman for Small Jobs & Home Repairs in Littleton, CO",
+        "seo_title": "Handyman for Small Jobs & Home Repairs | Littleton, CO",
+        "meta": "Need a handyman for small jobs in Littleton, CO? Odd jobs, home repairs, maintenance and punch lists, no job too small. Call or text 970-389-1496.",
         "intro": "Every house has a list: the door that sticks, the trim that came loose, the thing you keep meaning to replace. We take care of small and medium repairs, replacements and adjustments, so the list gets shorter instead of longer.",
         "includes": [
+            "Small jobs and odd jobs around the house",
             "Small and medium household repairs",
             "Replacing worn or broken items",
             "Adjusting sticking doors and loose hardware",
@@ -109,7 +111,8 @@ SERVICES = [
         "name": "Interior Painting",
         "short": "Rooms, walls, trim and touch-ups, with careful prep.",
         "title": "Interior Painting in Littleton, CO",
-        "meta": "Interior painting in Littleton, CO: rooms, walls, ceilings, trim and touch-ups with careful prep and clean lines. Call or text 970-389-1496 for a quote.",
+        "seo_title": "Interior Painting in Littleton, CO | Painter & Handyman",
+        "meta": "Painter and handyman in Littleton, CO for interior painting: rooms, walls, ceilings, trim and touch-ups with careful prep and clean lines. Call or text 970-389-1496 for a quote.",
         "intro": "Good painting is mostly prep. We patch, sand, caulk and protect your floors and furniture before the first coat goes on, so you end up with clean lines and a finish that holds up.",
         "includes": [
             "Single rooms and multiple rooms",
@@ -131,7 +134,8 @@ SERVICES = [
         "name": "Exterior Painting",
         "short": "Exterior painting, prep, and touch-ups for siding, trim, doors and fences.",
         "title": "Exterior Painting in Littleton, CO",
-        "meta": "Exterior painting in Littleton, CO: siding, trim, doors, garage doors and fences, with scraping, repair and priming done right. Call 970-389-1496.",
+        "seo_title": "Exterior Painting in Littleton, CO | Painter & Handyman",
+        "meta": "Painter and handyman in Littleton, CO for exterior painting: siding, trim, doors, garage doors and fences, with scraping, repair and priming done right. Call 970-389-1496.",
         "intro": "Colorado's strong UV and big temperature swings break down exterior paint faster than in most places. We scrape, repair, prime and paint so the finish lasts, from a front door or trim refresh to larger exterior projects.",
         "includes": [
             "Exterior trim and fascia",
@@ -408,7 +412,7 @@ def build_home():
     body = f"""<section class="hero"><div class="container hero-grid"><div>
 <div class="eyebrow">Littleton &amp; the south Denver metro</div>
 <h1>Littleton handyman services.<br><span>Done right.</span></h1>
-<p>Fence and deck repair, exterior trim and wood rot repair, interior and exterior painting, select flooring, and the home maintenance jobs you've been putting off.</p>
+<p>A local handyman for painting, small jobs and home repairs: fence and deck repair, exterior trim and wood rot, select flooring, and the projects you've been putting off. No job too small.</p>
 <div class="hero-actions"><a class="primary" href="tel:{TEL}">Call {PHONE}</a><a class="secondary" href="/contact/">Request a Quote</a></div>
 <p class="hero-note">Text photos of your project to <a href="sms:{TEL}">{PHONE}</a> for a faster answer.</p>
 </div><div class="logo-card"><img src="/logo.webp" width="600" height="600" alt="Littleton Handyman Services logo"></div></div></section>
@@ -434,7 +438,7 @@ def build_home():
 </div>
 </div></section>"""
     page("/", "Littleton Handyman Services | Handyman in Littleton, CO",
-         "Littleton, CO handyman: fence and deck repair, trim and wood rot repair, interior and exterior painting, flooring and home maintenance. Call or text 970-389-1496.",
+         "Local handyman services in Littleton, CO: painting, small jobs, home repairs, fence and deck repair, trim and flooring. No job too small. Call or text 970-389-1496.",
          body)
 
 
@@ -460,7 +464,7 @@ def build_service(s):
 </div>{cta_box()}</div></section>
 {HOW_IT_WORKS}
 <section class="services"><div class="container"><div class="section-title"><h2>Other services</h2></div>{service_cards(others)}</div></section>"""
-    page(svc_url(s), s["title"] + " | " + NAME, s["meta"], body,
+    page(svc_url(s), s.get("seo_title", s["title"] + " | " + NAME), s["meta"], body,
          breadcrumb([("Home", "/"), ("Services", "/services/"), (s["name"], svc_url(s))]) + faq_schema(s["faq"]))
 
 
